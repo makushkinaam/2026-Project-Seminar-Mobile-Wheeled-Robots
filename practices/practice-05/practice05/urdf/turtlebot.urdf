@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<robot name="TurtleBot3Burger">
+  <link name="base_link">
+    <visual>
+      <origin xyz="-0.02 0 0.06"/>
+      <geometry><box size="0.14 0.14 0.08"/></geometry>
+    </visual>
+  </link>
+  <link name="LDS-01"/>
+  <joint name="lidar" type="fixed">
+    <parent link="base_link"/><child link="LDS-01"/><origin xyz="-0.03 0 0.173"/>
+  </joint>
+  <link name="right_wheel"/>
+  <joint name="right wheel motor" type="continuous">
+    <parent link="base_link"/><child link="right_wheel"/>
+    <origin xyz="0 -0.08 0.033"/><axis xyz="0 1 0"/>
+  </joint>
+  <link name="left_wheel"/>
+  <joint name="left wheel motor" type="continuous">
+    <parent link="base_link"/><child link="left_wheel"/>
+    <origin xyz="0 0.08 0.033"/><axis xyz="0 1 0"/>
+  </joint>
+  <webots>
+    <device reference="LDS-01" type="Lidar">
+      <ros>
+        <enabled>true</enabled><updateRate>5</updateRate>
+        <topicName>/scan</topicName><frameName>LDS-01</frameName>
+      </ros>
+    </device>
+    <plugin type="webots_ros2_control::Ros2Control"/>
+  </webots>
+  <ros2_control name="WebotsControl" type="system">
+    <hardware><plugin>webots_ros2_control::Ros2ControlSystem</plugin></hardware>
+    <joint name="right wheel motor">
+      <state_interface name="position"/><command_interface name="velocity"/>
+    </joint>
+    <joint name="left wheel motor">
+      <state_interface name="position"/><command_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>
