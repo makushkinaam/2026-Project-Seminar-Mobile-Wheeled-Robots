@@ -1,0 +1,34 @@
+{
+  "status": "SUCCEEDED",
+  "error": "0",
+  "route": [
+    [
+      1.66,
+      1.55
+    ],
+    [
+      -1.66,
+      1.55
+    ],
+    [
+      -1.8,
+      -1.72
+    ],
+    [
+      0.0,
+      -1.89
+    ]
+  ],
+  "radius_m": 0.4,
+  "time_limit_s": 130.0,
+  "travel_time_s": 87.296,
+  "arrival_times_s": [
+    29.311999999999998,
+    50.624,
+    70.688,
+    81.792
+  ],
+  "final_distance_m": 0.035071301320261296,
+  "collisions_s": [],
+  "successful": true
+}
